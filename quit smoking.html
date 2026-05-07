@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quit. Live. Breathe. | Anti-Smoking & Drinking</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black: #0a0a0a;
+      --charcoal: #1a1a1a;
+      --dark: #111;
+      --red: #c0392b;
+      --red-light: #e74c3c;
+      --amber: #e67e22;
+      --cream: #f5f0e8;
+      --white: #ffffff;
+      --gray: #888;
+      --light-gray: #ccc;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--cream);
+      letter-spacing: 1px;
+    }
+
+    .nav-logo span { color: var(--red); }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--light-gray);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--red); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 26px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero video {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.35;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.2) 50%, rgba(10,10,10,1) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 0 20px;
+      animation: fadeUp 1s ease forwards;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 2px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--cream);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--red-light);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(245,240,232,0.75);
+      max-width: 520px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--red);
+      color: #fff;
+      padding: 16px 38px;
+      border-radius: 2px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .hero-cta:hover {
+      background: var(--red-light);
+      transform: translateY(-2px);
+    }
+
+    /* ===== STATS STRIP ===== */
+    .stats-strip {
+      background: var(--charcoal);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+
+    .stat-item {
+      flex: 1;
+      min-width: 180px;
+      padding: 40px 30px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .stat-item:last-child { border-right: none; }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--red);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 6px;
+    }
+
+    /* ===== SECTION BASE ===== */
+    section { padding: 100px 60px; }
+
+    .section-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      color: var(--cream);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .section-desc {
+      color: var(--gray);
+      font-size: 1rem;
+      line-height: 1.75;
+      font-weight: 300;
+      max-width: 520px;
+    }
+
+    /* ===== SMOKING SECTION ===== */
+    #smoking {
+      background: var(--dark);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .two-col.reverse { direction: rtl; }
+    .two-col.reverse > * { direction: ltr; }
+
+    .col-media img,
+    .col-media video {
+      width: 100%;
+      border-radius: 4px;
+      display: block;
+      object-fit: cover;
+      max-height: 420px;
+    }
+
+    .col-media video {
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .fact-list {
+      list-style: none;
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .fact-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 0.95rem;
+      color: var(--light-gray);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    .fact-list li::before {
+      content: '▸';
+      color: var(--red);
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ===== IMAGE GRID ===== */
+    .image-grid-section {
+      background: var(--charcoal);
+      padding: 80px 60px;
+    }
+
+    .image-grid-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 60px;
+    }
+
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .grid-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      aspect-ratio: 4/3;
+    }
+
+    .grid-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .grid-card:hover img { transform: scale(1.06); }
+
+    .grid-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 60%);
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+
+    .grid-card-text {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--cream);
+      line-height: 1.4;
+    }
+
+    .grid-card.tall { grid-row: span 2; aspect-ratio: unset; }
+
+    /* ===== DRINKING SECTION ===== */
+    #drinking { background: var(--dark); }
+
+    /* ===== VIDEO FEATURE ===== */
+    .video-feature {
+      background: var(--black);
+      padding: 80px 60px;
+    }
+
+    .video-feature-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .video-feature-text .section-desc { margin-bottom: 32px; }
+
+    .video-wrapper {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .video-wrapper video {
+      width: 100%;
+      display: block;
+      max-height: 400px;
+      object-fit: cover;
+    }
+
+    .video-label {
+      position: absolute;
+      top: 16px; left: 16px;
+      background: var(--amber);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 2px;
+    }
+
+    /* ===== EFFECTS SECTION ===== */
+    .effects-section {
+      background: var(--charcoal);
+      padding: 100px 60px;
+    }
+
+    .effects-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 70px;
+    }
+
+    .effects-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .effect-card {
+      background: var(--dark);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 4px;
+      padding: 32px 24px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .effect-card:hover {
+      border-color: var(--red);
+      transform: translateY(-4px);
+    }
+
+    .effect-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .effect-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--cream);
+      margin-bottom: 10px;
+    }
+
+    .effect-card p {
+      font-size: 0.85rem;
+      color: var(--gray);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    /* ===== QUOTE SECTION ===== */
+    .quote-section {
+      background: var(--red);
+      padding: 80px 60px;
+      text-align: center;
+    }
+
+    .quote-section blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      font-style: italic;
+      color: var(--cream);
+      max-width: 800px;
+      margin: 0 auto 20px;
+      line-height: 1.4;
+    }
+
+    .quote-section cite {
+      color: rgba(245,240,232,0.7);
+      font-size: 0.85rem;
+      font-style: normal;
+      letter-spacing: 1px;
+    }
+
+    /* ===== TIPS SECTION ===== */
+    #tips { background: var(--dark); }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      max-width: 1200px;
+      margin: 50px auto 0;
+    }
+
+    .tip-card {
+      background: var(--charcoal);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+
+    .tip-card:hover { transform: translateY(-4px); }
+
+    .tip-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tip-card-body { padding: 28px 24px; }
+
+    .tip-number {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 10px;
+    }
+
+    .tip-card-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--cream);
+      margin-bottom: 12px;
+    }
+
+    .tip-card-body p {
+      font-size: 0.88rem;
+      color: var(--gray);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ===== CTA BANNER ===== */
+    .cta-banner {
+      position: relative;
+      background: var(--charcoal);
+      overflow: hidden;
+      padding: 100px 60px;
+      text-align: center;
+    }
+
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(192,57,43,0.2) 0%, transparent 70%);
+    }
+
+    .cta-banner-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .cta-banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      font-weight: 900;
+      color: var(--cream);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .cta-banner p {
+      color: var(--gray);
+      font-size: 1rem;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+      padding: 16px 40px;
+      border-radius: 2px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      transition: background 0.3s;
+    }
+
+    .btn-primary:hover { background: var(--red-light); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--cream);
+      padding: 16px 40px;
+      border: 1px solid rgba(245,240,232,0.3);
+      border-radius: 2px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: border-color 0.3s;
+    }
+
+    .btn-outline:hover { border-color: var(--cream); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--black);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 50px 60px 30px;
+      text-align: center;
+    }
+
+    footer .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--cream);
+      margin-bottom: 12px;
+    }
+
+    footer .footer-logo span { color: var(--red); }
+
+    footer p {
+      color: var(--gray);
+      font-size: 0.82rem;
+      margin-top: 8px;
+      font-weight: 300;
+    }
+
+    .helpline {
+      margin-top: 20px;
+      display: inline-block;
+      background: rgba(192,57,43,0.15);
+      border: 1px solid rgba(192,57,43,0.4);
+      color: var(--red-light);
+      padding: 10px 28px;
+      border-radius: 2px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-copy {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      color: rgba(136,136,136,0.5);
+      font-size: 0.75rem;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== MOBILE MENU TOGGLE ===== */
+    #menu-toggle { display: none; }
+
+    /* ===================================================
+       RESPONSIVE — TABLET (max-width: 1024px)
+    =================================================== */
+    @media (max-width: 1024px) {
+      nav { padding: 18px 36px; }
+
+      section { padding: 80px 36px; }
+      .image-grid-section, .video-feature, .effects-section,
+      .quote-section, .cta-banner, footer { padding-left: 36px; padding-right: 36px; }
+
+      .two-col {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .two-col.reverse { direction: ltr; }
+
+      .effects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .image-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .grid-card.tall { grid-row: span 1; aspect-ratio: 4/3; }
+
+      .tips-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .video-feature-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+
+    /* ===================================================
+       RESPONSIVE — MOBILE (max-width: 768px)
+    =================================================== */
+    @media (max-width: 768px) {
+      nav {
+        padding: 16px 24px;
+        position: fixed;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: rgba(10,10,10,0.98);
+        flex-direction: column;
+        gap: 0;
+        padding: 20px 0;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+
+      #menu-toggle:checked ~ .nav-links { display: flex; }
+
+      .nav-links a {
+        padding: 14px 28px;
+        display: block;
+        font-size: 0.95rem;
+      }
+
+      .hamburger { display: flex; }
+
+      /* hide checkbox visually */
+      #menu-toggle { position: absolute; opacity: 0; pointer-events: none; }
+
+      section, .image-grid-section, .video-feature, .effects-section,
+      .quote-section, .cta-banner { padding: 60px 24px; }
+
+      footer { padding: 40px 24px 24px; }
+
+      .two-col { gap: 36px; }
+
+      .image-grid { grid-template-columns: 1fr; }
+
+      .effects-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+
+      .tips-grid { grid-template-columns: 1fr; }
+
+      .stat-item { min-width: 140px; padding: 28px 16px; }
+
+      .stat-number { font-size: 2rem; }
+
+      .cta-buttons { flex-direction: column; align-items: center; }
+
+      .btn-primary, .btn-outline { width: 100%; text-align: center; }
+    }
+
+    /* ===================================================
+       RESPONSIVE — SMALL MOBILE (max-width: 480px)
+    =================================================== */
+    @media (max-width: 480px) {
+      .effects-grid { grid-template-columns: 1fr; }
+
+      .stats-strip { flex-direction: column; }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+      .stat-item:last-child { border-bottom: none; }
+
+      .hero h1 { font-size: 2.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <nav>
+    <div class="nav-logo">Quit<span>.</span>Live</div>
+    <input type="checkbox" id="menu-toggle"/>
+    <label class="hamburger" for="menu-toggle">
+      <span></span><span></span><span></span>
+    </label>
+    <ul class="nav-links">
+      <li><a href="#smoking">Smoking</a></li>
+      <li><a href="#drinking">Drinking</a></li>
+      <li><a href="#effects">Effects</a></li>
+      <li><a href="#tips">How to Quit</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1584432810601-6c7f27d2362b?w=1600">
+      <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4"/>
+    </video>
+    <!-- Fallback background image if video fails -->
+    <style>
+      .hero video { background: url('https://images.unsplash.com/photo-1584432810601-6c7f27d2362b?w=1600') center/cover; }
+    </style>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-badge">🚭 Awareness Campaign</span>
+      <h1>Stop. <em>Breathe.</em><br>Choose Life.</h1>
+      <p>Every cigarette shortens your life by 11 minutes. Every drink puts your organs at risk. The time to quit is today — not tomorrow.</p>
+      <a href="#smoking" class="hero-cta">Discover the Truth ↓</a>
+    </div>
+  </section>
+
+  <!-- ===== STATS ===== -->
+  <div class="stats-strip">
+    <div class="stat-item">
+      <span class="stat-number">8M+</span>
+      <span class="stat-label">Deaths / Year from Tobacco</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">3M+</span>
+      <span class="stat-label">Deaths / Year from Alcohol</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">70%</span>
+      <span class="stat-label">Of Lung Cancers from Smoking</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">20 min</span>
+      <span class="stat-label">To Feel Better After Quitting</span>
+    </div>
+  </div>
+
+  <!-- ===== SMOKING SECTION ===== -->
+  <section id="smoking">
+    <div class="two-col">
+      <div class="col-text">
+        <p class="section-tag">The Silent Killer</p>
+        <h2 class="section-title">What Smoking Does to Your Body</h2>
+        <p class="section-desc">Tobacco smoke contains over 7,000 chemicals — hundreds are toxic, and about 70 can cause cancer. Every puff damages your lungs, heart, and blood vessels in ways you may not feel for years.</p>
+        <ul class="fact-list">
+          <li>Smoking causes 90% of all l
